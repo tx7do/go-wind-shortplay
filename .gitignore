@@ -46,6 +46,7 @@ backend/bin/
 
 # zcode agent scratch files
 .zcode/tmp/
+.zcode_commit_msg.txt
 
 # app GUI test screenshots
 gui-test-screenshots/
