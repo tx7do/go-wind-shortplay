@@ -11,9 +11,10 @@ GoWind ShortPlay 处于活跃开发中，仅对 `main` 分支最新版本提供�
 
 ## 上报漏洞
 
-我们鼓励**私下上报**安全漏洞，避免在修复前被公开利用。请联系：
+我们鼓励**私下上报**安全漏洞，避免在修复前被公开利用。**首选通过邮件上报**：
 
-- **微信个人号**：`yang_lin_bo`（备注：`go-wind-shortplay security`）
+- **邮件（首选）**：[yanglinbo@gmail.com](mailto:yanglinbo@gmail.com)（主题建议注明 `go-wind-shortplay security`）
+- **微信个人号（备选）**：`yang_lin_bo`（备注：`go-wind-shortplay security`）
 
 上报时请尽量包含：
 
