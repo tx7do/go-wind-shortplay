@@ -10,7 +10,7 @@
 [![Last Commit](https://img.shields.io/github/last-commit/tx7do/go-wind-shortplay?style=flat-square)](https://github.com/tx7do/go-wind-shortplay/commits/main)
 [![PRs Welcome](https://img.shields.io/badge/PRs-Welcome-brightgreen?style=flat-square)](https://makeapullrequest.com)
 
-[English](./README.en-US.md) | [中文](./README.md) | **日本語**
+[English](./README.md) | [中文](./README.zh-CN.md) | **日本語**
 
 </div>
 
@@ -291,7 +291,7 @@ docker compose up -d --build
 
 ## ドキュメント
 
-- ルート README（3 言語）：[README.md](./README.md) / [README.en-US.md](./README.en-US.md) / [README.ja-JP.md](./README.ja-JP.md)
+- ルート README（3 言語）：[README.md](./README.md) / [README.zh-CN.md](./README.zh-CN.md) / [README.ja-JP.md](./README.ja-JP.md)
 - バックエンド開発ガイド：[backend/AGENTS.md](./backend/AGENTS.md) — AI コーディングツールと人間のコントリビュータ共通
 - 管理画面：[frontend/admin/AGENTS.md](./frontend/admin/AGENTS.md)
 - Flutter アプリ：[frontend/app/AGENTS.md](./frontend/app/AGENTS.md)

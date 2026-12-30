@@ -10,192 +10,181 @@
 [![Last Commit](https://img.shields.io/github/last-commit/tx7do/go-wind-shortplay?style=flat-square)](https://github.com/tx7do/go-wind-shortplay/commits/main)
 [![PRs Welcome](https://img.shields.io/badge/PRs-Welcome-brightgreen?style=flat-square)](https://makeapullrequest.com)
 
-[English](./README.en-US.md) | **中文** | [日本語](./README.ja-JP.md)
+**English** | [中文](./README.zh-CN.md) | [日本語](./README.ja-JP.md)
 
 </div>
 
 ---
 
 <div align="center">
-  <img src="docs/images/dashboard.png" alt="管理后台 · 数据看板" width="880">
-  <p><sub>管理后台 · 数据看板（React 19 + Ant Design，基于 GoWind Admin 底座）</sub></p>
+  <img src="docs/images/dashboard.png" alt="Admin Console · Dashboard" width="880">
+  <p><sub>Admin Console · Dashboard (React 19 + Ant Design, based on GoWind Admin)</sub></p>
 </div>
 
-风印短剧（GoWind ShortPlay）是一款开箱即用的企业级短视频社区基础版（开源 MVP），基于 GoWind 生态构建：上下滑沉浸式视频流、拍摄发布、互动社区与后台审核闭环，小流量企业内部场景可直接上线。
+GoWind ShortPlay is an out-of-the-box, enterprise-grade short-video community base edition (open-source MVP) built on the GoWind ecosystem: immersive vertical-swipe video feed, publishing, social interactions, and a back-office review loop — ready to deploy for small-traffic, in-enterprise scenarios.
 
-**核心亮点：**
+**Highlights:**
 
-- **API 优先** — Protobuf-first 契约驱动，RESTful / gRPC 双协议，OpenAPI 文档自动生成（`make openapi`；服务端 Swagger UI 缺省关闭，configs 一键打开）
-- **三服务架构** — admin / app 瘦网关 BFF + core 唯一数据落点，与 [go-wind-cms](https://github.com/tx7do/go-wind-cms) 完全同构
-- **双端覆盖** — React 19 管理后台（GoWind Admin 底座裁剪适配）+ Flutter 跨平台 App，共用一个 core 服务
-- **开箱即用** — docker compose 一键起；core 启动即自动建表并播种管理员账号
-- **商业版留口** — 转码集群、AI 推荐、内容安全、SaaS 多租户、直播以独立服务外挂，契约边界已定（见 [docs/ROADMAP.md](./docs/ROADMAP.md)）
+- **API First** — Protobuf-first contract-driven development, RESTful / gRPC dual protocol, OpenAPI docs auto-generated (`make openapi`; the per-service Swagger UI is off by default and can be enabled in configs)
+- **Three-Service Architecture** — thin admin / app BFF gateways + one core service as the single data sink, isomorphic to [go-wind-cms](https://github.com/tx7do/go-wind-cms)
+- **Two Frontends** — React 19 admin panel (trimmed from the GoWind Admin base) + Flutter cross-platform app, sharing a single core service
+- **Out of the Box** — one-command `docker compose`; core auto-creates tables and seeds the admin account on first start
+- **Room for the Pro Edition** — transcoding cluster, AI recommendation, content moderation, SaaS multi-tenancy, and live streaming attach as external services; contract boundaries are already in place (see [docs/ROADMAP.md](./docs/ROADMAP.md))
 
-> **开源版 / 商业版边界**：本仓库为开源基础版，不含多码率转码集群、AI 推荐、内容安全审核、SaaS 多租户与直播（归商业闭源增值包）。
+> **Open-source / Pro edition boundary**: this repository is the open-source base edition. It does not include a multi-bitrate transcoding cluster, AI recommendation, content moderation, SaaS multi-tenancy, or live streaming (reserved for the commercial closed-source add-on pack).
 
-## 界面预览
-
-| | | |
-|---|---|---|
-| ![登录](docs/images/admin-login.png) | ![数据看板](docs/images/dashboard.png) | ![视频管理](docs/images/admin-videos.png) |
-| ![评论管理](docs/images/admin-comments.png) | ![举报管理](docs/images/admin-reports.png) | ![系统配置](docs/images/admin-sysconf.png) |
-| ![用户管理](docs/images/admin-users.png) | ![角色管理](docs/images/admin-roles.png) | ![菜单管理](docs/images/admin-menus.png) |
-| ![权限分组](docs/images/admin-permission-groups.png) | ![接口管理](docs/images/admin-apis.png) | ![部门管理](docs/images/admin-departments.png) |
-
-**Flutter App**（Windows 桌面实测，iOS / Android 同源渲染）：
+## Screenshots
 
 | | | |
 |---|---|---|
-| ![沉浸 Feed](docs/images/app-feed.png) | ![登录](docs/images/app-login.png) | ![发布](docs/images/app-publish.png) |
-| ![消息](docs/images/app-notify.png) | ![我的](docs/images/app-profile.png) | ![设置](docs/images/app-settings.png) |
+| ![Login](docs/images/admin-login.png) | ![Dashboard](docs/images/dashboard.png) | ![Videos](docs/images/admin-videos.png) |
+| ![Comments](docs/images/admin-comments.png) | ![Reports](docs/images/admin-reports.png) | ![System Config](docs/images/admin-sysconf.png) |
+| ![Users](docs/images/admin-users.png) | ![Roles](docs/images/admin-roles.png) | ![Menus](docs/images/admin-menus.png) |
+| ![Permission Groups](docs/images/admin-permission-groups.png) | ![APIs](docs/images/admin-apis.png) | ![Departments](docs/images/admin-departments.png) |
 
-> H5 分享页截图随版本更新。
+**Flutter App** (captured on the Windows desktop build; iOS / Android render from the same codebase):
 
-## 技术栈
+| | | |
+|---|---|---|
+| ![Immersive Feed](docs/images/app-feed.png) | ![Login](docs/images/app-login.png) | ![Publish](docs/images/app-publish.png) |
+| ![Messages](docs/images/app-notify.png) | ![Profile](docs/images/app-profile.png) | ![Settings](docs/images/app-settings.png) |
 
-### 后端
+> H5 share page screenshots ship with each release.
 
-| 层级 | 技术 | 说明 |
-|:-----|:-----|:-----|
-| 语言 | [Go 1.26+](https://go.dev/) | 高性能编译型语言 |
-| 框架 | [go-kratos](https://go-kratos.dev/) v2.9 | B 站开源微服务框架 |
-| 依赖注入 | 手写装配（wiring.go） | 无 DI 框架 |
-| ORM | [Ent](https://entgo.io/) v0.14 | schema 即代码 |
-| 数据库 | [PostgreSQL](https://www.postgresql.org/) / [MySQL](https://www.mysql.com/) | pgx/v5 驱动，双支持 |
-| 缓存 | [Redis](https://redis.io/) | 计数 / 已看过滤 / Feed 去重 |
-| 对象存储 | [SeaweedFS](https://github.com/seaweedfs/seaweedfs) | 视频 / 封面（S3 兼容，MinIO 社区版停维护后的替代） |
-| 媒体处理 | FFmpeg | 单帧抽图封面，进程内执行、缺失静默降级 |
-| API 定义 | [Protobuf](https://protobuf.dev/) + [buf.build](https://buf.build/) | 接口契约优先 |
-| 鉴权 | HS256 JWT | core 签发、网关校验、metadata 透传 |
-| 服务发现 | etcd | 三服务 gRPC 注册/发现 |
+## Tech Stack
 
-> 后端以 [go-wind-cms](https://github.com/tx7do/go-wind-cms) 的 `backend/` 基座源码移植裁剪而来：保留 identity / permission / authentication / audit / dict / media / storage / task / notify / internal_message 等全部基建域，CMS 内容类业务域已裁剪，shortplay 业务域（video / feed / report / sysconf / uba）已按基座既有模式接入。对基座的刻意偏离（端口、`pkg/configenv` 环境变量覆盖链路、`.golangci.yml`、sp-biz 站内信标记等）见 [docs/UPSTREAM.md](./docs/UPSTREAM.md)；开发规约详见 [backend/AGENTS.md](./backend/AGENTS.md)。
+### Backend
 
-### 管理后台前端
+| Layer | Technology | Notes |
+|:------|:-----------|:------|
+| Language | [Go 1.26+](https://go.dev/) | High-performance compiled language |
+| Framework | [go-kratos](https://go-kratos.dev/) v2.9 | Microservice framework by Bilibili |
+| Dependency Injection | Hand-written wiring (wiring.go) | No DI framework |
+| ORM | [Ent](https://entgo.io/) v0.14 | Schema as code |
+| Database | [PostgreSQL](https://www.postgresql.org/) / [MySQL](https://www.mysql.com/) | Dual support, pgx/v5 driver |
+| Cache | [Redis](https://redis.io/) | Counters / watched-filter / feed dedup |
+| Object Storage | [SeaweedFS](https://github.com/seaweedfs/seaweedfs) | Videos / covers (S3-compatible — the replacement after MinIO Community went unmaintained) |
+| Media Processing | FFmpeg | Single-frame cover extraction, in-process, silent fallback when missing |
+| API Definition | [Protobuf](https://protobuf.dev/) + [buf.build](https://buf.build/) | Contract-first |
+| Authentication | HS256 JWT | Issued by core, verified at gateways, propagated via gRPC metadata |
 
-| 技术 | 说明 |
-|:-----|:-----|
-| [React 19](https://react.dev/) + [TypeScript](https://www.typescriptlang.org/) | 渐进式前端框架 + 类型安全 |
-| [Ant Design](https://ant.design/) + [ProComponents](https://procomponents.ant.design/) | 企业级中后台组件（Ant Design Pro v6） |
-| [TanStack Query](https://tanstack.com/query) | 服务端状态管理 |
-| 构建工具 | [Vite](https://vite.dev/) 8（要求 Node ≥ 20.19） |
+### Admin Frontend
 
-> 管理后台基于 go-wind-cms 的 Ant Design Pro 底座裁剪适配而来：保留外壳与基建（布局 / 路由 / 鉴权 / i18n / 传输层），按底座既有模式新增短视频社区业务模块。
+| Technology | Notes |
+|:-----------|:------|
+| [React 19](https://react.dev/) + [TypeScript](https://www.typescriptlang.org/) | Modern frontend framework + type safety |
+| [Ant Design](https://ant.design/) + [ProComponents](https://procomponents.ant.design/) | Enterprise admin UI (Ant Design Pro v6) |
+| [TanStack Query](https://tanstack.com/query) | Server-state management |
+| Build Tool | [Vite](https://vite.dev/) 8 (requires Node ≥ 20.19) |
 
-### 移动端
+> The admin panel is trimmed and adapted from the Ant Design Pro base of go-wind-cms: the shell and infrastructure (layout / routing / auth / i18n / transport layer) are preserved, and short-video community modules are added following the base's existing patterns.
 
-| 技术 | 说明 |
-|:-----|:-----|
-| [Flutter](https://flutter.dev/) 3.x | 一套代码同时生成 iOS 和 Android |
-| [BLoC](https://bloclibrary.dev/) | 状态管理 |
-| [media_kit](https://media-kit.pro/) | 视频播放器（沉浸式上下滑） |
+### Mobile App
 
-## 架构
+| Technology | Notes |
+|:-----------|:------|
+| [Flutter](https://flutter.dev/) 3.x | One codebase for both iOS and Android |
+| [BLoC](https://bloclibrary.dev/) | State management |
+| [media_kit](https://media-kit.pro/) | Video player (immersive vertical swipe) |
+
+## Architecture
 
 ```
 React Admin ──▶ admin-service (BFF :7600, SSE :7601) ──┐
-                                                       ├──gRPC──▶ core-service (:7900, 唯一数据落点)
+                                                       ├──gRPC──▶ core-service (:7900, single data sink)
 Flutter App ──▶ app-service   (BFF :7700) ─────────────┘              │
                                             PostgreSQL / Redis / SeaweedFS / FFmpeg
 ```
 
-- **admin / app 是瘦网关 BFF**（参数校验 + 转发），所有业务与数据操作收敛在 core
-- 领域拆分体现在 proto 与 core 内部模块上（业务域 video / feed / report / sysconf / uba + 基座基建域 identity / permission / authentication / comment / interaction / notify / stats 等），不体现在进程上
-- 服务拆分研判与商业版扩展路径见 [docs/ROADMAP.md](./docs/ROADMAP.md)
+- **admin / app are thin BFF gateways** (parameter validation + forwarding); all business logic and data operations converge in core
+- Domain separation lives in protos and core's internal modules (business domains video / feed / report / sysconf / uba + base infrastructure domains identity / permission / authentication / comment / interaction / notify / stats), not in processes
+- See [docs/ROADMAP.md](./docs/ROADMAP.md) for the service-splitting analysis and the Pro edition expansion path
 
-### 端口表
+### Ports
 
-| 端口 | 服务 | 说明 |
+| Port | Service | Notes |
 |---|---|---|
-| :7600 | admin BFF（REST） | 管理后台 API（Swagger `/docs/` 需在 configs 打开 `enable_swagger`，缺省关） |
-| :7601 | admin BFF（SSE） | 通知实时推送 `/events`（需 `?stream=<accessToken>` 与 Bearer 同令牌） |
-| :7700 | app BFF（REST） | Flutter App API（Swagger 同上，缺省关） |
-| :7701 | app BFF（SSE） | app 侧 SSE 通道 `/events`（预留，业务当前未消费） |
-| :7900 | core（gRPC） | 唯一数据落点，etcd 注册 |
-| :16800 | admin 前端 dev server | Vite（`frontend/admin`）；后端 CORS 白名单缺省只放行 `localhost:16800` |
-| :9000 | 对象存储 S3 API（SeaweedFS） | 对象存储公开读（媒体 URL 前缀，`OSS_PUBLIC_ENDPOINT`） |
-| :8280 | ZLMediaKit HTTP | 本地流媒体（直播/转码扩展预留，`docker run` 映射） |
+| :7600 | admin BFF (REST) | Admin API (Swagger at `/docs/` requires `enable_swagger` in configs, off by default) |
+| :7601 | admin BFF (SSE) | Real-time notifications at `/events` (requires `?stream=<accessToken>` matching the Bearer token) |
+| :7700 | app BFF (REST) | Flutter app API (Swagger same as above, off by default) |
+| :7701 | app BFF (SSE) | App-side SSE channel `/events` (reserved; not consumed by the app yet) |
+| :7900 | core (gRPC) | Single data sink, registered in etcd |
+| :16800 | admin frontend dev server | Vite (`frontend/admin`); backend CORS whitelist allows `localhost:16800` by default |
+| :9000 | Object-storage S3 API (SeaweedFS) | Object storage public reads (media URL prefix, `OSS_PUBLIC_ENDPOINT`) |
+| :8280 | ZLMediaKit HTTP | Local streaming media (reserved for live/transcoding extensions, mapped via `docker run`) |
 
-## 核心功能
+## Core Features
 
-### 视频与 Feed
+### Video & Feed
 
-| 功能 | 说明 |
-|:-----|:-----|
-| 视频发布 | 分片上传（断点续传友好）、合并入库对象存储、FFmpeg 抽帧封面、草稿箱 |
-| 状态机 | 草稿 → 审核 → 发布 / 驳回 → 下架，流转白名单校验 |
-| 定时发布 / 下架 | 提交时指定发布时间（到期 asynq 自动上线）；已发布视频可排定时下架，均可取消 |
-| 沉浸式 Feed | 上下滑视频流、三路规则召回（关注最新 / 热门加权 / 最新兜底）、Redis 已看去重、「不感兴趣」负反馈过滤 |
-| 断点续播 | 观看进度（播放位置）随心跳上报，重进视频自动续播，观看历史带进度条 |
-| 剧集（短剧） | 多集容器、选集连播、追剧订阅与「追更更新」站内通知、我的追剧 |
-| 搜索与聚合 | 标题模糊 + 标签精确搜索、热搜词（真实搜索频次聚合）、搜索联想与本地历史、标签聚合页 |
+| Feature | Description |
+|:--------|:------------|
+| Video publishing | Chunked upload (resumable-friendly), merge into object storage, FFmpeg cover extraction, drafts |
+| State machine | Draft → Review → Published / Rejected → Offline, whitelist-validated transitions |
+| Immersive feed | Vertical swipe, three-way rule-based recall (followed-newest / hot-weighted / newest fallback), Redis watched-dedup |
+| Search & aggregation | Fuzzy title + exact tag search, tag aggregation pages, tag list (for publishing / search suggestions) |
 
-### 互动与社区
+### Interaction & Community
 
-| 功能 | 说明 |
-|:-----|:-----|
-| 点赞 / 收藏 | 视频与评论点赞、视频收藏 |
-| 关注 | 关注 / 粉丝列表、个人主页 |
-| 评论 | 视频评论（楼中楼）、评论点赞、作者置顶、最热 / 最新排序 |
-| 弹幕 | 视频时间轴弹幕（发送经敏感词过滤）、举报联动隐藏、显示区域调节 |
-| 私信 | 用户 1:1 私信，SSE 实时送达（落库为准、REST 对账），未读角标与监管只读列表 |
-| 通知 | 点赞 / 评论 / 粉丝 / 系统通知，站内信 + SSE 实时推送 |
-| 举报闭环 | 用户举报工单，通过即联动处置目标（下架 / 删除 / 弹幕隐藏） |
-| UBA 埋点 | 观看 / 完播 / 划走行为采集，服务 Feed 排序 |
-| 创作者统计 | 作品 / 获赞 / 粉丝等维度统计 + 近 7/14/30 日趋势 + 单视频数据 |
-| 分享 | 分享 H5 落地页、分享海报（封面 + 二维码，调起系统分享） |
-| 多语言 | App 中文 / 英文 / 日文；管理后台中文 / 英文 / 日文（核心导航） |
-| 青少年模式 | 每日累计观看时长提醒（本地计时） |
+| Feature | Description |
+|:--------|:------------|
+| Likes / Favorites | Like videos and comments, favorite videos |
+| Follows | Follow / fan lists, personal profile |
+| Comments | Video comments (nested), comment likes, author pinning, hot/latest sorting |
+| Comments | Video comments (nested-reply fields reserved) |
+| Notifications | Like / comment / follower / system notices, inbox + SSE realtime push |
+| Notifications | Like / comment / follower / system notifications |
+| Report loop | User report tickets; approval triggers handling of the target content (offline / delete) |
+| UBA tracking | Watch / completion / swipe-away events feeding feed ranking |
+| Creator stats | Works / likes received / followers and more |
+| Sharing | Share H5 landing page |
 
-### 管理后台
+### Admin Panel
 
-| 功能 | 说明 |
-|:-----|:-----|
-| 视频管理 | 审核 / 驳回 / 下架 / 删除，状态流转可视 |
-| 评论管理 | 评论查询与删除 |
-| 举报工单 | 举报受理与处置，处置联动目标内容（视频下架 / 评论删除 / 弹幕隐藏） |
-| 弹幕管理 | 弹幕查询 / 隐藏 / 恢复 / 删除 |
-| 私信监管 | 私信只读列表（内容 / 发送人 / 接收人过滤） |
-| 审计日志 | 登录 / API / 操作 / 数据访问 / 权限五类日志，关键字搜索 + CSV 导出 |
-| 用户管理 | 用户查询与管理 |
-| 权限管理 | 角色 / 菜单 / 接口 / 部门 / 权限组，动态菜单经 navigation 下发 |
-| 数据看板 | 核心指标概览 + 视频 TOP10 排行 + 近 7 日趋势 |
-| 系统配置 | 上传限制 / 时长限制 / 人工审核 / 注册开关 / 敏感词库 / 弹幕开关 / 私信开关 / 公告运营位 |
+| Feature | Description |
+|:--------|:------------|
+| Video management | Review / reject / offline / delete with visible state transitions |
+| Comment management | Comment query and deletion |
+| Report tickets | Report handling linked to target content |
+| User management | User query and administration |
+| Permission management | Roles / menus / APIs / departments / permission groups; dynamic menus via navigation |
+| Dashboard | Key metrics overview + video TOP10 ranking + 7-day trends |
+| System settings | Upload limits / duration limits / manual-review switch |
 
-## 项目结构
+## Project Structure
 
 ```
 go-wind-shortplay/
-├── backend/                        # 后端服务
-│   ├── api/                        # Protobuf API 定义 & 生成代码
-│   │   ├── protos/                 # .proto 源文件（video/feed/interaction/... 各域 + admin/app BFF）
-│   │   └── gen/go/                 # 生成代码（HTTP/gRPC/校验），不手改
+├── backend/                        # Backend services
+│   ├── api/                        # Protobuf API definitions & generated code
+│   │   ├── protos/                 # .proto sources (video/feed/interaction/... domains + admin/app BFF)
+│   │   └── gen/go/                 # Generated code (HTTP/gRPC/validation), do not edit
 │   ├── app/
-│   │   ├── admin/service/          # 管理后台服务（BFF，REST :7600）
-│   │   ├── app/service/            # 前台应用服务（BFF，REST :7700）
-│   │   └── core/service/           # 核心业务服务（业务逻辑 + 数据层，gRPC :7900）
-│   ├── pkg/                        # 公共包（鉴权上下文/中间件/OSS/服务发现...）
-│   ├── Makefile / app.mk           # 构建编排
-│   └── docker-compose.yaml         # 容器化部署（三应用服务）
+│   │   ├── admin/service/          # Admin panel service (BFF, REST :7600)
+│   │   ├── app/service/            # Client app service (BFF, REST :7700)
+│   │   └── core/service/           # Core business service (logic + data layer, gRPC :7900)
+│   ├── pkg/                        # Shared packages (auth context/middleware/OSS/service discovery...)
+│   ├── Makefile / app.mk           # Build orchestration
+│   └── docker-compose.yaml         # Containerized deployment (three app services)
 ├── frontend/
-│   ├── admin/                      # 管理后台前端（React 19 + Ant Design Pro v6，dev :16800）
-│   └── app/                        # Flutter App（BLoC + media_kit）
-└── docs/                           # 文档（API 契约摘要、架构决策）
+│   ├── admin/                      # Admin panel frontend (React 19 + Ant Design Pro v6, dev :16800)
+│   └── app/                        # Flutter app (BLoC + media_kit)
+└── docs/                           # Docs (API contract digest, architecture decisions)
 ```
 
-## 快速开始
+## Quick Start
 
-### 环境要求
+### Prerequisites
 
 - Go 1.26+
 - Docker & Docker Compose
-- Node.js ≥ 20.19 & pnpm（Vite 8 要求）
+- Node.js ≥ 20.19 & pnpm (required by Vite 8)
 - Flutter 3.x
-- buf（Protobuf 工具链，`make init` 可自动安装）
+- buf (Protobuf toolchain; installed automatically by `make init`)
 
-### 1. 准备依赖服务
+### 1. Prepare Dependency Services
 
-PostgreSQL / Redis / 对象存储（S3 兼容，推荐 SeaweedFS）/ etcd 复用宿主机既有容器；ZLMediaKit 用 `docker run` 单独创建，并在 PostgreSQL 中建库 `shortplay`：
+PostgreSQL / Redis / object storage (S3-compatible; SeaweedFS recommended) / etcd are reused from existing containers on the host; ZLMediaKit is created separately via `docker run`, and the `shortplay` database must be created in PostgreSQL:
 
 ```bash
 docker run -d --name shortplay-zlmediakit --restart unless-stopped \
@@ -208,28 +197,28 @@ docker run -d --name shortplay-zlmediakit --restart unless-stopped \
 CREATE DATABASE shortplay;
 ```
 
-### 2. 配置环境变量
+### 2. Configure Environment Variables
 
 ```bash
 cd backend
-cp .env.example .env    # 填入本机 PostgreSQL / Redis / 对象存储连接值（.env 已 gitignore）
+cp .env.example .env    # fill in your local PostgreSQL / Redis / object-storage connection values (.env is gitignored)
 ```
 
-`.env` 会被 `make run`（app.mk 自动装载）与 docker compose 读取；各服务 `configs/*.yaml` 中的 `${VAR:default}` 占位符按「环境变量优先、缺省值兜底」解析（缺省值为占位串，**必须**在 `.env` 里给真实值才能连上依赖）。生产部署改经部署环境注入，严禁提交真实凭据。
+`.env` is picked up automatically by `make run` (via app.mk) and by docker compose; `${VAR:default}` placeholders in each service's `configs/*.yaml` resolve with "environment variable first, default as fallback" (defaults are placeholder strings — you **must** supply real values in `.env` to reach the dependencies). For production, inject via the deployment environment instead; never commit real credentials.
 
-### 3. 初始化并启动后端
+### 3. Initialize and Start the Backend
 
 ```bash
 cd backend
-make init        # 首次：安装 protoc 插件与 CLI 工具链
+make init        # First time: install protoc plugins and CLI toolchain
 
-make gen         # ent + api + openapi 一键生成
-cd app/core/service  && make run   # gRPC :7900（启动即自动建表并播种管理员）
+make gen         # ent + api + openapi in one command
+cd app/core/service  && make run   # gRPC :7900 (auto-creates tables and seeds the admin account)
 cd app/admin/service && make run   # REST :7600
 cd app/app/service   && make run   # REST :7700
 ```
 
-冒烟验证（登录密码为 AES 密文传输；下例密文 = dev 缺省 key 加密的 `demo123`，自改 `AES_KEY` 后需按 `frontend/admin/src/utils/crypto.ts` 同款算法重算）：
+Smoke test (login passwords travel AES-encrypted; the ciphertext below equals `demo123` encrypted with the dev default key — if you change `AES_KEY`, recompute it with the algorithm in `frontend/admin/src/utils/crypto.ts`):
 
 ```bash
 curl -X POST http://127.0.0.1:7700/app/v1/auth/register \
@@ -237,88 +226,88 @@ curl -X POST http://127.0.0.1:7700/app/v1/auth/register \
   -d '{"username":"demo","password":"SjM/2yeJT+/3xpCGydysrA==","nickname":"Demo"}'
 ```
 
-API 文档：OpenAPI 资产经 `make openapi` 生成在 `app/{admin,app}/service/assets/openapi.yaml`；需要浏览 Swagger UI 时，把对应服务 configs 的 `server.rest.enable_swagger` 改为 `true` 再启动（缺省关闭，`/docs/` 404）。
+API docs: the OpenAPI assets are generated by `make openapi` into `app/{admin,app}/service/assets/openapi.yaml`. To browse the Swagger UI, set `server.rest.enable_swagger` to `true` in the corresponding service's configs and restart (off by default; `/docs/` returns 404).
 
-### 4. 启动前端
+### 4. Start the Frontends
 
 ```bash
-# 管理后台
+# Admin panel
 cd frontend/admin
 pnpm install
-pnpm dev         # dev :16800；演示账号 admin / admin（core 首次启动自动播种）
+pnpm dev         # dev :16800; demo account admin / admin (seeded on first core start)
 
-# Flutter App
+# Flutter app
 cd frontend/app
 flutter pub get
-flutter run --dart-define=API_BASE=http://127.0.0.1:7700   # 安卓模拟器缺省 10.0.2.2
+flutter run --dart-define=API_BASE=http://127.0.0.1:7700   # Android emulator defaults to 10.0.2.2
 ```
 
-> 游客边界：Feed / 详情 / 搜索 / 主页 / 评论列表允许游客访问（App 端 401 静默降级），发布 / 点赞 / 评论 / 关注需登录；管理后台全部需登录。
+> Guest boundary: feed / video detail / search / profiles / comment lists are accessible to guests (the app silently downgrades on 401); publishing / liking / commenting / following require login; the admin panel requires login everywhere.
 
-## 已知限制（开源基础版）
+## Known Limitations (Open-Source Base Edition)
 
-- **单码率直出**：无转码集群，视频按上传原样播放（商业版提供多码率转码 + 内容安全审核）
-- **通知为站内信形态**：管理端 SSE（:7601）实时推送 + App 端拉取，无邮件 / 短信 / Push 通道
-- **人工审核**：审核闭环为人工操作，未接机审
-- **Feed 排序**：三路召回为规则加权，非模型排序
-- **前端 AES key**：登录密码传输加密的 dev 缺省 key 为基座公开缺省（仅限本地），生产必须前后端同步更换（`AES_KEY` / `VITE_AES_KEY`）
-- **依赖服务自备**：PostgreSQL / Redis / 对象存储（S3 兼容，推荐 SeaweedFS）/ etcd 需自备实例（容器或托管），本仓库不编排它们
+- **Single-bitrate passthrough**: no transcoding cluster; videos play as uploaded (the Pro edition adds multi-bitrate transcoding + content moderation)
+- **Notifications are in-app only**: admin SSE (:7601) real-time push + app-side polling; no email / SMS / push channels
+- **Manual review**: the review loop is manual; no machine moderation
+- **Feed ranking**: three-way rule-based recall with weighted scoring, not model ranking
+- **Frontend AES key**: the dev default for login password transport encryption is the public base default (local only); in production rotate it on both ends (`AES_KEY` / `VITE_AES_KEY`)
+- **Bring your own dependencies**: PostgreSQL / Redis / object storage (S3-compatible; SeaweedFS recommended) / etcd instances must be provisioned by you (containers or managed); this repo does not orchestrate them
 
-### 常用命令
+### Common Commands
 
 ```bash
 cd backend
 
-make init        # 安装 protoc 插件与 CLI（首次）
-make api         # buf generate（proto → Go）
-make openapi     # 生成 admin/app OpenAPI 文档到 assets/
-make ent         # 生成 ent 代码（各服务）
-make gen         # ent + api + openapi 一键生成
-make build       # 全服务构建
+make init        # Install protoc plugins and CLIs (first time)
+make api         # buf generate (proto → Go)
+make openapi     # Generate admin/app OpenAPI docs into assets/
+make ent         # Generate ent code (per service)
+make gen         # ent + api + openapi in one command
+make build       # Build all services
 make test        # go test ./...
 make lint        # golangci-lint
 ```
 
-### 容器化部署
+### Containerized Deployment
 
 ```bash
 cd backend
 docker compose up -d --build
 ```
 
-> 更多开发工作流请参考 [后端开发规范](./backend/AGENTS.md)。
+> For more development workflows, see the [backend development guide](./backend/AGENTS.md).
 
-## 文档
+## Docs
 
-- 根 README（三语）：[README.md](./README.md) / [README.en-US.md](./README.en-US.md) / [README.ja-JP.md](./README.ja-JP.md)
-- 后端开发规范：[backend/AGENTS.md](./backend/AGENTS.md) — AI 编码工具与人类贡献者共同遵守
-- 管理后台：[frontend/admin/AGENTS.md](./frontend/admin/AGENTS.md)
-- Flutter App：[frontend/app/AGENTS.md](./frontend/app/AGENTS.md)
-- REST API 契约摘要：[docs/API.md](./docs/API.md)
-- 架构决策与服务拆分研判：[docs/ROADMAP.md](./docs/ROADMAP.md)
-- 从基座同步上游改动：[docs/UPSTREAM.md](./docs/UPSTREAM.md)
+- Root README (trilingual): [README.md](./README.md) / [README.zh-CN.md](./README.zh-CN.md) / [README.ja-JP.md](./README.ja-JP.md)
+- Backend development guide: [backend/AGENTS.md](./backend/AGENTS.md) — for AI coding tools and human contributors alike
+- Admin panel: [frontend/admin/AGENTS.md](./frontend/admin/AGENTS.md)
+- Flutter app: [frontend/app/AGENTS.md](./frontend/app/AGENTS.md)
+- REST API contract digest: [docs/API.md](./docs/API.md)
+- Architecture decisions & service-splitting analysis: [docs/ROADMAP.md](./docs/ROADMAP.md)
+- Syncing upstream changes from the base: [docs/UPSTREAM.md](./docs/UPSTREAM.md)
 
-## 联系我们
+## Contact
 
-- 微信个人号：`yang_lin_bo`（备注：`go-wind-shortplay`）
+- WeChat: `yang_lin_bo` (remark: `go-wind-shortplay`)
 
-## 参与贡献
+## Contributing
 
-我们欢迎各种形式的贡献，包括但不限于：
+Contributions of all kinds are welcome, including but not limited to:
 
-- 提交 [Issue](../../issues) 报告 Bug 或提出功能建议
-- 提交 [Pull Request](../../pulls) 修复问题或添加新功能
-- 完善文档和翻译
-- 分享使用经验
+- Opening an [Issue](../../issues) to report bugs or suggest features
+- Opening a [Pull Request](../../pulls) to fix issues or add features
+- Improving docs and translations
+- Sharing your experience
 
-详见 [CONTRIBUTING.md](./CONTRIBUTING.md)。
+See [CONTRIBUTING.md](./CONTRIBUTING.md) for details.
 
-## 开源许可
+## License
 
-本项目基于 [MIT License](./LICENSE) 开源。
+This project is licensed under the [MIT License](./LICENSE).
 
-## 致谢
+## Acknowledgements
 
 [![JetBrains](https://resources.jetbrains.com/storage/products/company/brand/logos/jb_beam.svg)](https://jb.gg/OpenSource)
 
-感谢 [JetBrains](https://jb.gg/OpenSource) 提供的免费 GoLand & WebStorm 开源许可。
+Thanks to [JetBrains](https://jb.gg/OpenSource) for providing free GoLand & WebStorm open-source licenses.
