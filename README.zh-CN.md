@@ -2,6 +2,8 @@
 
 # GoWind ShortPlay
 
+**开箱即用的短视频社区基础版：上下滑沉浸式视频流、拍摄发布、互动社区与后台审核闭环**
+
 [![License](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 [![Go Version](https://img.shields.io/badge/Go-1.26+-00ADD8?logo=go&logoColor=white)](https://go.dev/)
 [![React](https://img.shields.io/badge/React-19.x-61DAFB?logo=react&logoColor=white)](https://react.dev/)

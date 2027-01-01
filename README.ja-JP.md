@@ -2,6 +2,8 @@
 
 # GoWind ShortPlay
 
+**すぐに使えるショート動画コミュニティ基盤：縦スクロール没入型フィード、投稿、ソーシャルインタラクションと運営審査ループ**
+
 [![License](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 [![Go Version](https://img.shields.io/badge/Go-1.26+-00ADD8?logo=go&logoColor=white)](https://go.dev/)
 [![React](https://img.shields.io/badge/React-19.x-61DAFB?logo=react&logoColor=white)](https://react.dev/)
